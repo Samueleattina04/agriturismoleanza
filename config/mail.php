@@ -115,4 +115,7 @@ return [
         'name' => env('MAIL_FROM_NAME', env('APP_NAME', 'Laravel')),
     ],
 
+    // Indirizzo che riceve le notifiche dei messaggi dal form contatti
+    'notification_address' => env('MAIL_NOTIFICATION_ADDRESS', 'leanzaturismorurale@gmail.com'),
+
 ];
