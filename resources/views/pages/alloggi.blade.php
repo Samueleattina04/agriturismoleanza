@@ -26,7 +26,7 @@
                 <span class="section-script">La tua casa tra i boschi</span>
                 <h2 class="section-title">Soggiorna nella Baita più Alta della Sicilia</h2>
                 <div class="section-divider center"></div>
-                <p>Le nostre camere sono pensate per offrire tutto il comfort senza rinunciare all'autenticità. Arredi in legno, materiali naturali e la vista sui boschi dei Nebrodi creano un'atmosfera unica, perfetta per ricaricarsi in totale relax.</p>
+                <p>7 chalets indipendenti immersi nel bosco dei Nebrodi a 1000 metri di altitudine. Ogni baita è di <strong>32 mq</strong>, ospita fino a <strong>4 persone</strong>, con letto matrimoniale, zona letti bambini, bagno con doccia, aria condizionata, riscaldamento, TV LCD, Wi-Fi, terrazzo con panchina e <strong>vista montagna</strong>.</p>
             </div>
         </div>
     </div>
@@ -35,34 +35,52 @@
 {{-- Rooms --}}
 <section class="section-py bg-cream">
     <div class="container">
+        {{-- 7 chalets highlight --}}
+        <div class="row g-3 mb-5 text-center">
+            @foreach([
+                ['bi-house-heart','7','Baite Indipendenti'],
+                ['bi-rulers','32 m²','Ogni Chalet'],
+                ['bi-people','4','Persone Max'],
+                ['bi-eye','Vista','Montagna'],
+            ] as $s)
+            <div class="col-6 col-md-3" data-aos="fade-up">
+                <div class="p-3 bg-white rounded-4 shadow-sm">
+                    <i class="bi {{ $s[0] }}" style="font-size:1.8rem;color:var(--gold);display:block;margin-bottom:.4rem;"></i>
+                    <div style="font-family:var(--font-serif);font-size:1.8rem;font-weight:700;color:var(--green-dark);line-height:1;">{{ $s[1] }}</div>
+                    <div style="font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text-light);margin-top:.2rem;">{{ $s[2] }}</div>
+                </div>
+            </div>
+            @endforeach
+        </div>
+
         <div class="row g-5">
             @foreach([
                 [
                     'img'   => 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=900&q=80',
-                    'name'  => 'Camera Bosco',
-                    'desc'  => 'La nostra camera più panoramica, con finestre affacciate direttamente sul bosco di querce. Perfetta per una coppia che vuole immergersi nella natura. Arredata con legni antichi e tessuti naturali.',
-                    'size'  => '22 m²',
-                    'capacity' => '2 persone',
-                    'amenities' => ['bi-wifi','bi-thermometer-half','bi-tv','bi-droplet','bi-tree'],
-                    'amenity_labels' => ['Wi-Fi','Riscaldamento','TV','Bagno Privato','Vista Bosco'],
+                    'name'  => 'Baita Standard (1-4)',
+                    'desc'  => 'Chalet indipendente di 32 mq con letto matrimoniale e zona letti bambini. Ampio bagno con box doccia (80×120 cm) e asciugacapelli. Terrazzo con panchina e vista panoramica sulla montagna. Tariffe mezza pensione o pensione completa.',
+                    'size'  => '32 m²',
+                    'capacity' => 'fino a 4 persone',
+                    'amenities' => ['bi-wifi','bi-thermometer-half','bi-wind','bi-tv','bi-droplet','bi-tree'],
+                    'amenity_labels' => ['Wi-Fi','Riscaldamento','Aria Condizionata','TV LCD','Bagno Privato','Vista Montagna'],
                 ],
                 [
                     'img'   => 'https://images.unsplash.com/photo-1560185007-c5ca9d2c014d?w=900&q=80',
-                    'name'  => 'Camera Famiglia',
-                    'desc'  => 'Spaziosa e accogliente, la camera Famiglia è pensata per chi viaggia con bambini. Due letti singoli e un matrimoniale, con tutti i comfort necessari e spazio per giocare.',
-                    'size'  => '35 m²',
-                    'capacity' => '4 persone',
-                    'amenities' => ['bi-wifi','bi-thermometer-half','bi-tv','bi-droplet','bi-people'],
-                    'amenity_labels' => ['Wi-Fi','Riscaldamento','TV','Bagno Privato','Familiare'],
+                    'name'  => 'Baita Famiglia (5-6)',
+                    'desc'  => 'Ideale per famiglie con bambini: chalet di 32 mq con configurazione flessibile, terrazzo privato e connessione Wi-Fi esterna. Struttura comunicante disponibile su richiesta per gruppi o famiglie numerose.',
+                    'size'  => '32 m²',
+                    'capacity' => 'fino a 4 persone',
+                    'amenities' => ['bi-wifi','bi-thermometer-half','bi-wind','bi-tv','bi-droplet','bi-people'],
+                    'amenity_labels' => ['Wi-Fi','Riscaldamento','Aria Condizionata','TV LCD','Bagno Privato','Camere Comunicanti'],
                 ],
                 [
                     'img'   => 'https://images.unsplash.com/photo-1590490360182-c33d57733427?w=900&q=80',
-                    'name'  => 'Suite La Baita',
-                    'desc'  => 'La nostra suite più esclusiva: un soggiorno con camino, camera da letto separata e ampio bagno con doccia vista bosco. Il massimo del comfort in stile montano siciliano.',
-                    'size'  => '50 m²',
-                    'capacity' => '2 persone',
-                    'amenities' => ['bi-wifi','bi-fire','bi-tv','bi-droplet','bi-stars'],
-                    'amenity_labels' => ['Wi-Fi','Camino','TV','Bagno Privato','Premium'],
+                    'name'  => 'Baita Premium (7)',
+                    'desc'  => 'La baita più esclusiva della struttura, con posizione privilegiata e ampio terrazzo panoramico. Stessa metratura e dotazioni delle altre baite, con una vista mozzafiato sui boschi e le vette dei Nebrodi.',
+                    'size'  => '32 m²',
+                    'capacity' => 'fino a 4 persone',
+                    'amenities' => ['bi-wifi','bi-thermometer-half','bi-wind','bi-tv','bi-droplet','bi-stars'],
+                    'amenity_labels' => ['Wi-Fi','Riscaldamento','Aria Condizionata','TV LCD','Bagno Privato','Vista Premium'],
                 ],
             ] as $i => $room)
             <div class="col-12" data-aos="{{ $i % 2 === 0 ? 'fade-right' : 'fade-left' }}">

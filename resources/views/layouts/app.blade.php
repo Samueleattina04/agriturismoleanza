@@ -46,6 +46,7 @@
         "address": {
             "@type": "PostalAddress",
             "streetAddress": "Contrada Sciammo, SS.120 km 152",
+            "postalCode": "98033",
             "addressLocality": "Cesaro",
             "addressRegion": "Messina",
             "addressCountry": "IT"
@@ -198,7 +199,7 @@
                         <ul class="footer-contact-list">
                             <li>
                                 <i class="bi bi-geo-alt"></i>
-                                <span>Contrada Sciammo, SS.120 km 152<br>Tra Cesaro e Troina, Messina (ME)</span>
+                                <span>Contrada Sciammo, SS.120 km 152<br>98033 Cesaro (ME), Sicilia</span>
                             </li>
                             <li>
                                 <i class="bi bi-telephone"></i>

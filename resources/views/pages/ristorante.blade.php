@@ -70,6 +70,7 @@
                 </h4>
                 @foreach([
                     ['icon'=>'🥩','title'=>'Tagliere di Salumi Nebrodi','desc'=>'Soppressata, capicola, lonza e pancetta di maiale nero affumicati e stagionati secondo la tradizione.'],
+                    ['icon'=>'🫒','title'=>'Olive Ammollicate della Nonna Pina','desc'=>'Le famose olive ammollicate secondo la ricetta segreta della Nonna Pina: una tradizione di famiglia che accompagna ogni antipasto.'],
                     ['icon'=>'🧀','title'=>'Formaggi Artigianali','desc'=>'Pecorino fresco e stagionato, ricotta di pecora, caciocavallo dei Nebrodi con miele di zagara.'],
                     ['icon'=>'🥗','title'=>'Verdure di Stagione','desc'=>'Friarielli, carciofi, funghi porcini e erbe selvatiche raccolte nei boschi, condite con olio extravergine locale.'],
                 ] as $item)

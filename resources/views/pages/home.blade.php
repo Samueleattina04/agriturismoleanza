@@ -370,7 +370,7 @@
                         <i class="bi bi-geo-alt-fill text-gold fs-5 mt-1"></i>
                         <div>
                             <strong>Indirizzo</strong><br>
-                            <span class="text-muted">Contrada Sciammo, SS.120 km 152<br>Tra Cesaro e Troina (ME), Sicilia</span>
+                            <span class="text-muted">Contrada Sciammo, SS.120 km 152<br>98033 Cesaro (ME), Sicilia</span>
                         </div>
                     </li>
                     <li class="d-flex align-items-start gap-3">
