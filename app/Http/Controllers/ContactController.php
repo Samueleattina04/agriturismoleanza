@@ -12,19 +12,36 @@ class ContactController extends Controller
 {
     public function store(Request $request)
     {
+        // Honeypot: se il campo nascosto "website" è compilato è un bot
+        if ($request->filled('website')) {
+            return redirect()->route('contatti')
+                ->with('success', 'Grazie! Il tuo messaggio è stato inviato.');
+        }
+
         $validated = $request->validate([
-            'name'    => 'required|string|max:255',
-            'email'   => 'required|email|max:255',
-            'phone'   => 'nullable|string|max:30',
+            'name'    => 'required|string|min:2|max:255',
+            'email'   => 'required|email:rfc,dns|max:255',
+            'phone'   => ['nullable', 'string', 'max:30', 'regex:/^[\d\s\+\-\(\)\.]+$/'],
             'subject' => 'required|string|max:255',
-            'message' => 'required|string|max:5000',
+            'message' => 'required|string|min:10|max:5000',
         ], [
             'name.required'    => 'Il nome è obbligatorio.',
-            'email.required'   => 'L\'email è obbligatoria.',
+            'name.min'         => 'Il nome deve essere di almeno 2 caratteri.',
+            'email.required'   => "L'email è obbligatoria.",
             'email.email'      => 'Inserisci un indirizzo email valido.',
-            'subject.required' => 'L\'oggetto è obbligatorio.',
+            'phone.regex'      => 'Il numero di telefono contiene caratteri non validi.',
+            'subject.required' => "L'oggetto è obbligatorio.",
             'message.required' => 'Il messaggio è obbligatorio.',
+            'message.min'      => 'Il messaggio deve essere di almeno 10 caratteri.',
         ]);
+
+        // Sanitizza: rimuovi qualsiasi tag HTML dai campi testo
+        $validated['name']    = strip_tags($validated['name']);
+        $validated['subject'] = strip_tags($validated['subject']);
+        $validated['message'] = strip_tags($validated['message']);
+        if (isset($validated['phone'])) {
+            $validated['phone'] = strip_tags($validated['phone']);
+        }
 
         // Salva nel database
         ContactMessage::create($validated);
@@ -34,7 +51,6 @@ class ContactController extends Controller
             Mail::to(config('mail.notification_address', 'leanzaturismorurale@gmail.com'))
                 ->send(new ContactMessageMail($validated));
         } catch (\Exception $e) {
-            // L'email fallisce silenziosamente — il messaggio è già salvato nel DB
             Log::error('Invio email contatto fallito: ' . $e->getMessage());
         }
 

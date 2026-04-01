@@ -94,7 +94,11 @@
                     <h3>Inviaci un Messaggio</h3>
                     <p class="mb-4" style="color:var(--text-mid);font-size:.9rem;">Compila il modulo e ti risponderemo al più presto. Puoi anche scriverci direttamente su WhatsApp per una risposta immediata.</p>
 
-                    <form action="{{ route('contatti.store') }}" method="POST" novalidate>
+                    <form action="{{ route('contatti.store') }}" method="POST" novalidate autocomplete="off">
+                        {{-- Honeypot anti-spam: nascosto con CSS, i bot lo compilano --}}
+                        <div style="display:none;" aria-hidden="true">
+                            <input type="text" name="website" tabindex="-1" autocomplete="off">
+                        </div>
                         @csrf
                         <div class="row g-3">
                             <div class="col-md-6">

@@ -1,2 +1,11 @@
 User-agent: *
-Disallow:
+Allow: /
+
+# Blocca percorsi non pubblici
+Disallow: /storage/
+Disallow: /vendor/
+Disallow: /_ignition/
+Disallow: /up
+
+# Sitemap
+Sitemap: https://agriturismoleanzalabaita.it/sitemap.xml
