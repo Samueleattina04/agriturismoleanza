@@ -880,19 +880,283 @@ img { max-width: 100%; height: auto; }
 .back-to-top.visible { opacity: 1; pointer-events: auto; }
 .back-to-top:hover { background: var(--gold); transform: translateY(-3px); }
 
-/* ---- Responsive ---- */
-@media (max-width: 991px) {
-    #mainNav { background: var(--green-dark) !important; }
-    .hero-stats { display: none !important; }
-    .gallery-item-1 { grid-column: 1 / 13; }
-    .gallery-item-2 { grid-column: 1 / 7; }
-    .gallery-item-3 { grid-column: 7 / 13; }
-    .gallery-item-4 { grid-column: 1 / 7; }
-    .gallery-item-5 { grid-column: 7 / 13; }
-    .gallery-item-6 { display: none; }
-    .about-badge-overlay { position: static; margin: 1rem 0; }
+/* ============================================================
+   NAVBAR HAMBURGER — custom animated 3 bars
+   ============================================================ */
+.navbar-toggler {
+    border: none;
+    background: transparent;
+    padding: .4rem .5rem;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 42px; height: 42px;
 }
+.navbar-toggler:focus { box-shadow: none; outline: 2px solid var(--gold); outline-offset: 2px; }
+.toggler-bar {
+    display: block;
+    width: 24px; height: 2px;
+    background: var(--white);
+    border-radius: 2px;
+    transition: transform .35s ease, opacity .35s ease, width .35s ease;
+    transform-origin: center;
+}
+/* Animazione X quando aperto */
+.navbar-toggler[aria-expanded="true"] .toggler-bar:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+.navbar-toggler[aria-expanded="true"] .toggler-bar:nth-child(2) {
+    opacity: 0; width: 0;
+}
+.navbar-toggler[aria-expanded="true"] .toggler-bar:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ============================================================
+   RESPONSIVE — Tablet: ≤ 991px
+   ============================================================ */
+@media (max-width: 991px) {
+
+    /* --- Navbar mobile --- */
+    #mainNav {
+        background: var(--green-dark) !important;
+        padding: .6rem 0;
+    }
+    #mainNav .navbar-collapse {
+        background: var(--green-dark);
+        border-top: 1px solid rgba(255,255,255,.1);
+        margin-top: .6rem;
+        padding: 1rem 0 1.5rem;
+        border-radius: 0 0 var(--radius-md) var(--radius-md);
+    }
+    #mainNav .nav-link {
+        padding: .75rem 1rem !important;
+        font-size: .9rem !important;
+        border-radius: var(--radius-sm);
+        margin: .1rem 0;
+    }
+    #mainNav .nav-link:hover { background: rgba(255,255,255,.08); }
+    #mainNav .nav-link::after { display: none; }
+    #mainNav .nav-link.active {
+        background: rgba(200,149,42,.15);
+        color: var(--gold-light) !important;
+        border-left: 3px solid var(--gold);
+        padding-left: calc(1rem - 3px) !important;
+    }
+    .btn-cta-nav {
+        display: block;
+        margin: .75rem 1rem 0 !important;
+        text-align: center;
+        padding: .7rem 1.5rem !important;
+        font-size: .88rem !important;
+    }
+
+    /* --- Hero stats --- */
+    .hero-stats { display: none !important; }
+
+    /* --- Sections --- */
+    .section-py { padding: 70px 0; }
+
+    /* --- Gallery preview grid --- */
+    .gallery-item-1 { grid-column: 1 / 13; min-height: 260px; }
+    .gallery-item-2 { grid-column: 1 / 7;  min-height: 200px; }
+    .gallery-item-3 { grid-column: 7 / 13; min-height: 200px; }
+    .gallery-item-4 { grid-column: 1 / 7;  min-height: 180px; }
+    .gallery-item-5 { grid-column: 7 / 13; min-height: 180px; }
+    .gallery-item-6 { display: none; }
+
+    /* --- About badge --- */
+    .about-badge-overlay {
+        position: static;
+        margin: 1.5rem 0 0;
+        display: inline-flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1rem 1.5rem;
+    }
+    .about-badge-overlay .badge-number { font-size: 2rem; }
+
+    /* --- Room cards: no alternating on tablet --- */
+    .room-card .row.flex-row-reverse { flex-direction: row !important; }
+    .room-card-img { min-height: 240px !important; }
+
+    /* --- Activity cards height --- */
+    .activity-card { height: 320px; }
+
+    /* --- CTA banner --- */
+    .cta-banner { padding: 80px 0; }
+
+    /* --- Contact cards --- */
+    .contact-info-card { margin-bottom: 0; }
+}
+
+/* ============================================================
+   RESPONSIVE — Mobile L: ≤ 767px
+   ============================================================ */
+@media (max-width: 767px) {
+
+    /* --- Typography --- */
+    h1 { font-size: clamp(2rem, 8vw, 2.8rem); }
+    h2 { font-size: clamp(1.6rem, 6vw, 2.2rem); }
+    h3 { font-size: clamp(1.3rem, 5vw, 1.7rem); }
+
+    /* --- Sections --- */
+    .section-py { padding: 55px 0; }
+
+    /* --- Hero --- */
+    .home-hero { min-height: 100svh; background-attachment: scroll; }
+    .hero-title { font-size: clamp(2.2rem, 9vw, 3rem); }
+    .hero-subtitle { font-size: .98rem; }
+    .hero-script { font-size: 1.3rem; }
+    .home-hero .hero-content { text-align: center; }
+    .home-hero .d-flex.flex-wrap { justify-content: center; }
+    .btn-gold, .btn-primary-custom, .btn-outline-light-custom {
+        padding: .65rem 1.5rem;
+        font-size: .82rem;
+    }
+
+    /* --- Page hero --- */
+    .page-hero { min-height: 45vh; padding: 100px 0 50px; }
+
+    /* --- Strip scroll --- */
+    .about-strip { display: none; } /* troppo pesante su mobile piccolo */
+
+    /* --- About section --- */
+    .about-image-wrapper img { height: 320px; }
+
+    /* --- Food cards: 2 per riga su mobile --- */
+    .food-card { padding: 1.2rem 1rem; }
+    .food-icon { font-size: 2.2rem; }
+    .food-card h5 { font-size: .92rem; }
+    .food-card p { font-size: .8rem; }
+
+    /* --- Gallery grid: tutto full-width --- */
+    .gallery-item-1,
+    .gallery-item-2,
+    .gallery-item-3,
+    .gallery-item-4,
+    .gallery-item-5 { grid-column: 1 / 13; min-height: 220px; }
+
+    /* --- CTA banner --- */
+    .cta-banner { padding: 65px 0; background-attachment: scroll; }
+    .cta-banner h2 { font-size: clamp(1.5rem, 6vw, 2rem); }
+    .cta-banner p { font-size: .92rem; }
+
+    /* --- Testimonials --- */
+    .testimonial-card { padding: 1.5rem; }
+
+    /* --- Service cards --- */
+    .service-card-img { height: 190px; }
+
+    /* --- Room cards --- */
+    .room-card-img { min-height: 220px !important; }
+    .room-card-body { padding: 1.5rem !important; }
+    .room-amenities { gap: .4rem; }
+    .room-amenity { font-size: .75rem; padding: .2rem .6rem; }
+
+    /* --- Activity cards --- */
+    .activity-card { height: 280px; }
+    .activity-card h4 { font-size: 1.2rem; }
+
+    /* --- Contact --- */
+    .contact-info-card { padding: 1.8rem; }
+    .contact-form-card { padding: 1.8rem; }
+
+    /* --- Footer --- */
+    .footer-top { padding: 50px 0 35px; }
+    .footer-brand { margin-bottom: 1.2rem !important; }
+    .brand-main-footer { font-size: 1.2rem; }
+    .footer-tagline { font-size: 1.1rem; }
+
+    /* --- WhatsApp button + back to top: più vicini al bordo --- */
+    .whatsapp-float { bottom: 1.2rem; right: 1.2rem; width: 52px; height: 52px; font-size: 1.5rem; }
+    .back-to-top { bottom: 4.8rem; right: 1.2rem; }
+
+    /* --- Cookie banner --- */
+    .cookie-banner .d-flex { flex-direction: column; align-items: flex-start !important; gap: .75rem !important; }
+
+    /* --- Map --- */
+    .map-section iframe { height: 300px; }
+}
+
+/* ============================================================
+   RESPONSIVE — Mobile S: ≤ 575px
+   ============================================================ */
 @media (max-width: 575px) {
-    .section-py { padding: 60px 0; }
-    .cta-banner { padding: 70px 0; background-attachment: scroll; }
+
+    /* --- Sections --- */
+    .section-py { padding: 45px 0; }
+
+    /* --- Navbar brand --- */
+    .brand-main { font-size: 1rem; }
+    .brand-script { font-size: .88rem; }
+
+    /* --- Hero --- */
+    .hero-badge { font-size: .7rem; padding: .3rem .85rem; }
+    .hero-script { font-size: 1.15rem; }
+    .home-hero .hero-content { padding-top: 2rem; }
+
+    /* --- Buttons --- */
+    .btn-gold, .btn-primary-custom, .btn-outline-light-custom {
+        width: 100%;
+        justify-content: center;
+    }
+    /* Eccezione: bottoni piccoli inline non full-width */
+    .room-card .btn-gold,
+    .navbar .btn-cta-nav { width: auto; }
+
+    /* --- Gallery filter buttons: scroll orizzontale --- */
+    .d-flex.flex-wrap.justify-content-center.gap-2.mb-5 {
+        flex-wrap: nowrap !important;
+        overflow-x: auto;
+        justify-content: flex-start !important;
+        padding-bottom: .5rem;
+        scrollbar-width: none;
+    }
+    .gallery-filter-btn { flex-shrink: 0; }
+
+    /* --- Activity card paragraph sempre visibile su touch --- */
+    .activity-card p { max-height: none !important; opacity: .85; }
+    .activity-card-overlay { background: linear-gradient(to top, rgba(10,25,10,.88) 50%, rgba(10,25,10,.1) 100%); }
+
+    /* --- Contact form label --- */
+    .form-label { font-size: .8rem; }
+
+    /* --- Footer columns --- */
+    .footer-top .row > [class*="col-6"] { width: 100%; }
+}
+
+/* ============================================================
+   TOUCH DEVICES — pointer coarse (smartphone/tablet)
+   ============================================================ */
+@media (pointer: coarse) {
+    /* Target touch di minimo 44px */
+    .nav-link, .btn-cta-nav, .btn-gold,
+    .btn-primary-custom, .btn-outline-light-custom,
+    .gallery-filter-btn, .social-link { min-height: 44px; }
+
+    /* Hover effects disabilitati su touch */
+    .service-card:hover { transform: none; box-shadow: var(--shadow-sm); }
+    .food-card:hover { transform: none; }
+    .gallery-item:hover img { transform: none; }
+    .gallery-masonry-item:hover img { transform: none; }
+    .gallery-masonry-item:hover .gallery-masonry-overlay { opacity: 1; }
+    .activity-card p { max-height: none !important; }
+
+    /* Tooltip WhatsApp non appare su touch */
+    .whatsapp-float:hover .whatsapp-tooltip { opacity: 0; }
+}
+
+/* ============================================================
+   ACCESSIBILITY — reduce motion
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+    .about-strip-inner { animation: none; }
+    html { scroll-behavior: auto; }
 }

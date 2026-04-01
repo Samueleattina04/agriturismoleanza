@@ -79,26 +79,4 @@
 
 @endsection
 
-@push('scripts')
-<script>
-// Gallery filter
-document.querySelectorAll('.gallery-filter-btn').forEach(btn => {
-    btn.addEventListener('click', function () {
-        document.querySelectorAll('.gallery-filter-btn').forEach(b => b.classList.remove('active'));
-        this.classList.add('active');
-        const filter = this.dataset.filter;
-        document.querySelectorAll('.gallery-masonry-item').forEach(item => {
-            const show = filter === 'all' || item.dataset.category === filter;
-            item.style.display = show ? 'block' : 'none';
-        });
-    });
-});
-
-// Lightbox triggers on overlay
-document.querySelectorAll('.gallery-masonry-overlay').forEach(overlay => {
-    overlay.addEventListener('click', function (e) {
-        e.stopPropagation();
-    });
-});
-</script>
-@endpush
+{{-- Filter e lightbox gestiti da public/js/app.js --}}
